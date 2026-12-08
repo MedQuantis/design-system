@@ -209,6 +209,15 @@ export const WINDOW_LABELS = {
   sectionsLabel: 'Steps of the decision',
 };
 
+// The same window as a page: the trail up to it, and the page's words in place of close.
+export const PAGE_BREADCRUMB = [{ label: 'Items', to: '/items' }, { label: 'A1' }];
+const { closeLabel: _close, ...VIEW_LABELS } = WINDOW_LABELS;
+export const PAGE_LABELS = {
+  ...VIEW_LABELS,
+  breadcrumbLabel: 'Where you are',
+  collapseLabel: 'Back to the window',
+};
+
 // The words of a fictitious error page, one set per state, and the way back it offers.
 export const ERROR_ACTION = { label: 'Back to the list', to: '/items' };
 export const ERROR_STATES = {

@@ -40,7 +40,9 @@ const view = computed(() =>
   >,
 );
 // The view's own slots, passed through; header-trailing is drawn before the window's buttons.
-const passed = computed(() => Object.keys(slots).filter((name) => name !== 'header-trailing'));
+// A function, not a computed: slots are not reactive, so the render reads them afresh and a slot
+// the screen fills or drops after the first render is passed on or dropped with it.
+const passed = (): string[] => Object.keys(slots).filter((name) => name !== 'header-trailing');
 
 // The phone layout is chosen in the browser: below 768px the window fills the screen.
 const PHONE = '(max-width: 767.98px)';
@@ -87,7 +89,7 @@ function close(): void {
         @previous="emit('previous')"
         @next="emit('next')"
       >
-        <template v-for="name in passed" :key="name" #[name]="scope">
+        <template v-for="name in passed()" :key="name" #[name]="scope">
           <slot :name="name" v-bind="scope ?? {}" />
         </template>
         <template #header-trailing>

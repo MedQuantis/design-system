@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { h } from 'vue';
+import { afterEach, describe, expect, it } from 'vitest';
+import { defineComponent, h, ref } from 'vue';
+import { flushPromises } from '@vue/test-utils';
 import { mountInApp } from './support/mount';
 import MqReviewPage from '../../app/components/MqReviewPage.vue';
 import { PAGE_BREADCRUMB, PAGE_LABELS, WINDOW_SECTIONS, WINDOW_TABS } from './fixtures/neutral';
@@ -152,5 +153,60 @@ describe('MqReviewPage', () => {
     expect(
       back()!.compareDocumentPosition(print) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+  });
+});
+
+// A screen fills some slots only once its data is read: the page passes each one on as it
+// comes, and drops it as it goes.
+describe('MqReviewPage with slots that come and go', () => {
+  const later = ref(false);
+  const tabKeys = ref<string[]>([]);
+  const Screen = defineComponent({
+    render: () =>
+      h(MqReviewPage, { ...base, tab: 'text' }, {
+        title: () => h('span', 'Case A'),
+        ...(later.value
+          ? {
+              badges: () => h('span', { 'data-testid': 'late-badge' }, 'Badge'),
+              'section-proposal': () => h('p', { 'data-testid': 'late-section' }, 'Two codes'),
+              footer: () => h('button', { 'data-testid': 'late-act' }, 'Approve'),
+            }
+          : {}),
+        ...Object.fromEntries(
+          tabKeys.value.map((key) => [
+            `tab-${key}`,
+            () => h('p', { 'data-testid': `late-tab-${key}` }, key),
+          ]),
+        ),
+      }),
+  });
+
+  afterEach(() => {
+    later.value = false;
+    tabKeys.value = [];
+  });
+
+  it('passes on the slots filled after its first render', async () => {
+    await mountInApp(Screen, { attachTo: document.body });
+    expect($('[data-testid="late-act"]')).toBeNull();
+    later.value = true;
+    tabKeys.value = ['text'];
+    await flushPromises();
+    expect($('[data-testid="late-badge"]')).not.toBeNull();
+    expect($('[data-testid="late-section"]')).not.toBeNull();
+    expect($('[data-testid="late-act"]')).not.toBeNull();
+    expect($('[data-testid="late-tab-text"]')).not.toBeNull();
+  });
+
+  it('drops the slots the screen no longer fills', async () => {
+    later.value = true;
+    await mountInApp(Screen, { attachTo: document.body });
+    expect($('[data-testid="late-act"]')).not.toBeNull();
+    later.value = false;
+    await flushPromises();
+    expect($('[data-testid="late-act"]')).toBeNull();
+    expect($('[data-testid="view-footer"]')).toBeNull();
+    expect($('[data-testid="late-section"]')).toBeNull();
+    expect(document.body.textContent).not.toContain('Proposal');
   });
 });

@@ -46,7 +46,9 @@ const view = computed(() =>
   >,
 );
 // The view's own slots, passed through; header-trailing is drawn after the way back.
-const passed = computed(() => Object.keys(slots).filter((name) => name !== 'header-trailing'));
+// A function, not a computed: slots are not reactive, so the render reads them afresh and a slot
+// the screen fills or drops after the first render is passed on or dropped with it.
+const passed = (): string[] => Object.keys(slots).filter((name) => name !== 'header-trailing');
 </script>
 
 <template>
@@ -56,7 +58,7 @@ const passed = computed(() => Object.keys(slots).filter((name) => name !== 'head
     data-testid="review-page"
   >
     <MqReviewView v-bind="view" v-model:tab="tab" @previous="emit('previous')" @next="emit('next')">
-      <template v-for="name in passed" :key="name" #[name]="scope">
+      <template v-for="name in passed()" :key="name" #[name]="scope">
         <slot :name="name" v-bind="scope ?? {}" />
       </template>
       <!-- Nuxt UI names its nav in English; the screen's label replaces that name. The steps

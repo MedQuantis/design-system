@@ -366,7 +366,7 @@ const PATTERN_COMPONENTS = {
   "Sign-in, access refused and error pages": ["MqErrorState"],
   "Overview: queue boxes and coverage cards": [],
   "Review table: filters, condition tile, status pill, code chips": ["MqDataTable", "MqSegmentedFilter", "MqFilterSelect", "MqStatusPill"],
-  "Decision modal": ["MqReviewWindow", "MqStepper", "MqActionBar"],
+  "Decision modal": ["MqReviewView", "MqReviewWindow", "MqReviewPage", "MqStepper", "MqActionBar"],
   "Limitation-text marks": [],
   "History timeline": ["MqTimeline", "MqEventTag", "MqTimelineDot", "MqLiveDot", "MqLegend"],
 };

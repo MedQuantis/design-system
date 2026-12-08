@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.1](https://github.com/MedQuantis/design-system/compare/ui-v0.6.0...ui-v0.6.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **ui:** pass on a review slot filled after the first render ([075ee77](https://github.com/MedQuantis/design-system/commit/075ee777c8377197443e90e0f73239dbe15877d3))
+
 ## [0.6.0](https://github.com/MedQuantis/design-system/compare/ui-v0.5.1...ui-v0.6.0) (2026-12-08)
 
 

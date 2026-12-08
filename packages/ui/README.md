@@ -33,7 +33,9 @@ export default defineNuxtConfig({
 | `MqSegmentedFilter` | A filter as a segmented control, each segment with its count | Review table |
 | `MqFilterSelect` | A filter as a select with its label inside, each option with its count | Review table |
 | `MqStatusPill` | An item's state as an outlined tag in its tone, with an optional detail line | Review table |
-| `MqReviewWindow` | The decision window: header with queue navigation, two panes with tabs and foldable sections, footer | Decision modal |
+| `MqReviewView` | The decision view: header with queue navigation, two panes with tabs and foldable sections, footer; it takes its container's height, a window's or a page's | Decision modal |
+| `MqReviewWindow` | The decision window: `MqReviewView` in a modal, with close and, given its label, a button that asks for the same item in a page | Decision modal |
+| `MqReviewPage` | The decision page: `MqReviewView` in the page flow, a breadcrumb above its title, with, given its label, a button back to the window (its icon and its word); it fills the height its container gives it (a parent of definite height, such as the main area below the app bar), each pane scrolling in its own frame from lg, and flows with the document below | Decision modal |
 | `MqStepper` | A read-only row of steps: where an item stands in its process | Decision modal |
 | `MqActionBar` | The acts at the foot of a decision window, a refused act disabled with its reason | Decision modal |
 | `MqTimeline` | A decision log, newest first, with filters, foldable lines and the entry in force | History timeline |

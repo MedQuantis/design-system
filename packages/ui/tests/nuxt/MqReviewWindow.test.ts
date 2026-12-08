@@ -299,4 +299,37 @@ describe('MqReviewWindow', () => {
     await mount();
     expect($('[data-testid="review-window"]')?.getAttribute('data-fullscreen')).toBe('true');
   });
+
+  it('offers the page between the queue and close when given its label, and asks for it on a click', async () => {
+    const wrapper = await mount({ expandLabel: 'Open as a page' });
+    const expand = button('Open as a page');
+    expect(expand).not.toBeNull();
+    expect(
+      button('Next').compareDocumentPosition(expand) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      expand.compareDocumentPosition(button('Close')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expand.click();
+    await wrapper.vm.$nextTick();
+    expect(wrapper.emitted('expand')).toHaveLength(1);
+    expect(wrapper.emitted('update:open')).toBeUndefined();
+  });
+
+  it('offers no way to the page without its label', async () => {
+    await mount();
+    expect(
+      $$('[data-testid="header-title"] button').map((b) => b.getAttribute('aria-label')),
+    ).toEqual(['Previous', 'Next', 'Close']);
+  });
+
+  it('draws the screen’s own header buttons after the queue, before its own', async () => {
+    await mount(
+      { expandLabel: 'Open as a page' },
+      { ...FILLED, 'header-trailing': () => h('button', { 'aria-label': 'Print' }) },
+    );
+    expect(
+      $$('[data-testid="header-title"] button').map((b) => b.getAttribute('aria-label')),
+    ).toEqual(['Previous', 'Next', 'Print', 'Open as a page', 'Close']);
+  });
 });

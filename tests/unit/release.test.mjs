@@ -41,6 +41,15 @@ test("release-please manages the root package as an npm package tagged vX.Y.Z (s
   assert.equal(pkg["changelog-path"], "CHANGELOG.md");
 });
 
+// The root package's tag has no component (v1.7.0), so release-please gives it the component ''
+// when it reads a merged release PR whose body names packages, yet it wants the component
+// design-system on the branch of a single-package release PR. A shared release branch carries no
+// component, so a release of the root package alone could never be tagged (1.7.0, #104). One
+// release PR per package names each branch after its package, which satisfies the single-package check.
+test("each package gets its own release PR, so a release of the root package alone is tagged", () => {
+  assert.equal(config()["separate-pull-requests"], true);
+});
+
 test("the manifest carries package.json's version, and the first release is forced to 1.0.0 only until it exists", () => {
   const version = manifestVersion();
   assert.equal(version, readJson("package.json").version);

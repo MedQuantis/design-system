@@ -384,6 +384,18 @@
         "dark-brand-base": {
           "$value": "{semantic.color.brand-ground-start}",
           "$description": "Kit contract 2.2.0: the background of a brand slide's text pairs, the brand ground's lightest point (owner ruling 22; guidelines/colour.md, Dark theme)."
+        },
+        "dark-brand-ink": {
+          "$value": "{semantic.color.on-brand-ground.ink}",
+          "$description": "Kit contract 2.3.0: primary text on a brand slide, white as on navy, 13.88:1 on the brand ground's lightest point (owner ruling 23; guidelines/colour.md, Dark theme)."
+        },
+        "dark-brand-muted": {
+          "$value": "{semantic.color.on-brand-ground.secondary}",
+          "$description": "Kit contract 2.3.0: secondary text on a brand slide, white at 68\u00a0% as on navy, 7.18:1 on the brand ground's lightest point (owner ruling 23; guidelines/colour.md, Dark theme)."
+        },
+        "dark-brand-accent-text": {
+          "$value": "{semantic.color.on-brand-ground.accent}",
+          "$description": "Kit contract 2.3.0: highlighted words on a brand slide, the blue-grey accent on navy, 4.61:1 on the brand ground's lightest point; the key element of a brand slide keeps --dark-accent-text (owner ruling 23; guidelines/colour.md, Dark theme)."
         }
       },
       "elevation": {

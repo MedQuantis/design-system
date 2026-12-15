@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/MedQuantis/design-system/compare/v1.6.0...v1.7.0) (2026-12-15)
+
+
+### Features
+
+* **kit:** paint brand slide text white and blue-grey, as on navy ([#103](https://github.com/MedQuantis/design-system/issues/103)) ([f35a86f](https://github.com/MedQuantis/design-system/commit/f35a86f1d5b750788df6d00362e5f2d2752e2f62))
+
 ## [1.6.0](https://github.com/MedQuantis/design-system/compare/v1.5.0...v1.6.0) (2026-11-15)
 
 

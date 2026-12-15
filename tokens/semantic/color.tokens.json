@@ -86,6 +86,20 @@
         "$value": "{core.color.navy-3}",
         "$description": "Owner ruling 22, 2026-11-09: dark end of the brand ground, the same in both themes."
       },
+      "on-brand-ground": {
+        "ink": {
+          "$value": "{core.color.white}",
+          "$description": "Owner ruling 23, 2026-12-15: primary text on the brand ground, the on-navy title white, 13.88:1 on its light end; the same in both themes."
+        },
+        "secondary": {
+          "$value": "{core.color.white-alpha-68}",
+          "$description": "Owner ruling 23, 2026-12-15: secondary text on the brand ground, the on-navy secondary white at 68\u00a0%, 7.18:1 on its light end; the same in both themes."
+        },
+        "accent": {
+          "$value": "{core.color.bluegrey-2}",
+          "$description": "Owner ruling 23, 2026-12-15: highlighted words on the brand ground, the light theme's on-navy accent, 4.61:1 on its light end; the same in both themes, where the dark on-navy accent is a lighter tint."
+        }
+      },
       "on-navy": {
         "title": {
           "$value": "{core.color.white}",

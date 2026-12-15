@@ -215,6 +215,7 @@ const GROUNDS = {
   surface: ["--mq-surface"],
   "the recessed surface": ["--mq-surface-alt"],
   "the panel start": ["--mq-panel-start"],
+  "the brand ground start": ["--mq-brand-ground-start"],
   "the accent": ["--mq-accent"],
   "the warning fill": ["--mq-warning-fill"],
   "the warning tint": ["--mq-warning-tint"],

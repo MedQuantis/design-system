@@ -253,6 +253,9 @@ Generated from dist/tokens.json. Sizes, spacing, radii and fonts: run `python3 s
 | `--mq-panel-end` | `#0a2047` | Dark end of the navy panel gradient. |
 | `--mq-brand-ground-start` | `#0f2a5e` | Owner ruling 22, 2026-11-09: light end of the brand ground, the deep navy of a dark deck's cover, closing slide and section dividers, the same in both themes. |
 | `--mq-brand-ground-end` | `#0a2047` | Owner ruling 22, 2026-11-09: dark end of the brand ground, the same in both themes. |
+| `--mq-on-brand-ground-ink` | `#ffffff` | Owner ruling 23, 2026-12-15: primary text on the brand ground, the on-navy title white, 13.88:1 on its light end; the same in both themes. |
+| `--mq-on-brand-ground-secondary` | `rgba(255, 255, 255, 0.68)` | Owner ruling 23, 2026-12-15: secondary text on the brand ground, the on-navy secondary white at 68 %, 7.18:1 on its light end; the same in both themes. |
+| `--mq-on-brand-ground-accent` | `#8795b3` | Owner ruling 23, 2026-12-15: highlighted words on the brand ground, the light theme's on-navy accent, 4.61:1 on its light end; the same in both themes, where the dark on-navy accent is a lighter tint. |
 | `--mq-on-navy-title` | `#ffffff` | Owner ruling 2, 2026-10-09: titles, figures and icons on navy. |
 | `--mq-on-navy-secondary` | `rgba(255, 255, 255, 0.68)` | Owner ruling 2, 2026-10-09: secondary text and labels on navy. |
 | `--mq-on-navy-second-level` | `#c3cbdc` | Owner ruling 2, 2026-10-09: second-level text on navy. |

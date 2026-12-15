@@ -96,10 +96,10 @@ const tarball = () => {
   return packed;
 };
 
-test("the vendored kit contract is 2.2.0 from homemade-claude-kit 95da060", () => {
-  assert.equal(contract().contractVersion, "2.2.0");
+test("the vendored kit contract is 2.3.0 from homemade-claude-kit 2a9d134", () => {
+  assert.equal(contract().contractVersion, "2.3.0");
   const readme = read("tests/fixtures/kit-contract/README.md");
-  for (const fact of ["homemade-claude-kit", "95da060", "plugins/delivery-comms/contract/", "2.2.0"]) {
+  for (const fact of ["homemade-claude-kit", "2a9d134", "plugins/delivery-comms/contract/", "2.3.0"]) {
     assert.ok(readme.includes(fact), `tests/fixtures/kit-contract/README.md does not name ${fact}`);
   }
 });
@@ -236,9 +236,9 @@ test("every text pair of the contract reaches WCAG AA, a list pair when any of i
   const light = contract().pairs;
   const dark = contract().modules.dark.pairs;
   assert.equal(light.length, 14); // 13, plus --tertiary on --canvas-bg (kit #148)
-  // Contract 2.2.0: every light pair mirrored onto the dark roles, plus --dark-ink on --dark-key-base,
-  // --dark-accent-text on the dark canvas and surface, and the ink, muted, tertiary and accent-text roles on
-  // --dark-brand-base (the brand ground).
+  // Contract 2.3.0: every light pair mirrored onto the dark roles, plus --dark-ink on --dark-key-base,
+  // --dark-accent-text on the dark canvas and surface, and the brand ink, brand muted, tertiary and brand
+  // accent-text roles on --dark-brand-base (the brand ground).
   assert.equal(dark.length, light.length + 7);
   for (const pair of [...light, ...dark]) {
     const bg = values.get(pair.bg);
@@ -391,6 +391,10 @@ test("the class module roles alias semantic tokens by name, each citing its guid
     // contract 2.2.0: the brand ground of a cover or closing slide (owner ruling 22)
     "--dark-brand-bg": "linear-gradient(160deg, {semantic.color.brand-ground-start} 0%, {semantic.color.brand-ground-end} 100%)",
     "--dark-brand-base": "{semantic.color.brand-ground-start}",
+    // contract 2.3.0: the text of a brand slide, the on-navy text in both themes (owner ruling 23)
+    "--dark-brand-ink": "{semantic.color.on-brand-ground.ink}",
+    "--dark-brand-muted": "{semantic.color.on-brand-ground.secondary}",
+    "--dark-brand-accent-text": "{semantic.color.on-brand-ground.accent}",
   };
   assert.deepEqual([...byRole.keys()].sort(), Object.keys(expected).sort());
   for (const [role, value] of Object.entries(expected)) {
@@ -432,6 +436,11 @@ test("dist/kit/dark.css: every mirrored role is the dark value of its light role
   assert.equal(values.get("--dark-accent-text"), "#9fb3e8", "the accent highlight on dark");
   assert.equal(values.get("--dark-brand-bg"), "linear-gradient(160deg, #0f2a5e 0%, #0a2047 100%)", "owner ruling 22: the deep navy of the MedQuantis decks' covers");
   assert.equal(values.get("--dark-brand-base"), "#0f2a5e", "the brand ground's lightest point");
+  // Owner ruling 23: a brand slide's text is the on-navy text of the light theme, white, white at 68 % and
+  // the blue-grey accent, never the dark theme's lighter on-navy accent #b2c2ed.
+  assert.equal(values.get("--dark-brand-ink"), "#ffffff", "owner ruling 23: white primary text on the brand ground");
+  assert.equal(values.get("--dark-brand-muted"), "rgba(255, 255, 255, 0.68)", "owner ruling 23: white at 68 %, a value the kit measures");
+  assert.equal(values.get("--dark-brand-accent-text"), "#8795b3", "owner ruling 23: the blue-grey accent on navy, 4.61:1");
 });
 
 test("every dist/kit/*.css header names the contract version of the vendored modules.json", () => {
@@ -496,7 +505,7 @@ test("kit-manifest.json at the package root validates against the vendored schem
   const validate = new Ajv2020({ allErrors: true, strict: true }).compile(schema);
   const data = manifest();
   assert.ok(validate(data), JSON.stringify(validate.errors));
-  assert.equal(data.contractVersion, "2.2.0");
+  assert.equal(data.contractVersion, "2.3.0");
   assert.equal(data.contractVersion, contract().contractVersion);
   assert.equal(data.provides.dark, "./kit/dark.css");
   assert.deepEqual(Object.keys(data.provides).sort(), [...PROVIDED].sort());

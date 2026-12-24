@@ -111,7 +111,6 @@ skill-zip: skill
 # Local manifest check with the Claude Code CLI (no model call); not in make check, because CI has
 # no claude CLI. The manifest unit test is the CI gate.
 plugin-validate:
-	claude plugin validate .
 	claude plugin validate plugins/medquantis-design-system
 
 # Eval runs call models on the owner's account and cost money: run only with the owner's approval,

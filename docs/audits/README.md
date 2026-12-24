@@ -6,7 +6,7 @@ This folder records the pre-public audit (`<date>-pre-public-audit.md`) and the 
 
 `.github/workflows/release.yml` runs on every push to `main`:
 
-1. **release-please** keeps a release PR open with the next version, the changelog, and the same version in `package.json`, `package-lock.json`, the plugin manifest, the marketplace manifest and the skill's `metadata.version` (`release-please-config.json`, `extra-files`). Merging that PR tags `vX.Y.Z` and creates the GitHub release.
+1. **release-please** keeps a release PR open with the next version, the changelog, and the same version in `package.json`, `package-lock.json`, the plugin manifest and the skill's `metadata.version` (`release-please-config.json`, `extra-files`). Merging that PR tags `vX.Y.Z` and creates the GitHub release.
 2. **check** runs only when a release was created: it checks out the tag, fetches the real deny-list, runs `make check` (lint, workflow lint, build, unit and e2e tests, gitleaks and the confidentiality scan) and packs the tarball.
 3. **publish** runs only after `check` passed: it downloads that exact tarball and publishes it with npm trusted publishing (OIDC, no npm token) and provenance. It installs and builds nothing.
 

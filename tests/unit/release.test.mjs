@@ -9,7 +9,6 @@ const read = (path) => readFileSync(join(root, path), "utf8");
 const readJson = (path) => JSON.parse(read(path));
 
 const PLUGIN_JSON = "plugins/medquantis-design-system/.claude-plugin/plugin.json";
-const MARKETPLACE_JSON = ".claude-plugin/marketplace.json";
 const SKILL_MD = "plugins/medquantis-design-system/skills/medquantis-design-system/SKILL.md";
 const RELEASE_YML = ".github/workflows/release.yml";
 
@@ -53,17 +52,14 @@ test("the manifest carries package.json's version, and the first release is forc
   if (version === "0.0.0") assert.equal(releaseAs, "1.0.0", "the first public release must be 1.0.0");
 });
 
-test("release-please bumps the plugin, the marketplace and the skill together with package.json", () => {
+test("release-please bumps the plugin and the skill together with package.json", () => {
   const extra = rootPackage()?.["extra-files"] ?? [];
   const entry = (path) => extra.find((file) => (typeof file === "string" ? file : file.path) === path);
-  for (const path of [PLUGIN_JSON, MARKETPLACE_JSON]) {
-    assert.deepEqual(entry(path), { type: "json", path, jsonpath: "$.version" }, `${path} is not bumped`);
-  }
+  assert.deepEqual(entry(PLUGIN_JSON), { type: "json", path: PLUGIN_JSON, jsonpath: "$.version" }, `${PLUGIN_JSON} is not bumped`);
   assert.deepEqual(entry(SKILL_MD), { type: "generic", path: SKILL_MD }, "SKILL.md is not bumped");
 
   const version = readJson("package.json").version;
   assert.equal(readJson(PLUGIN_JSON).version, version);
-  assert.equal(readJson(MARKETPLACE_JSON).version, version);
   // The generic updater rewrites the version inside the marker block only.
   const block = read(SKILL_MD).match(/^ {2}# x-release-please-start-version\n([\s\S]*?)\n {2}# x-release-please-end$/m);
   assert.ok(block, "SKILL.md has no x-release-please-start-version block");

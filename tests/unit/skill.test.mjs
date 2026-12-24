@@ -185,7 +185,7 @@ test("framework neutrality applies to the generated CSS and JSON; llms-full.txt 
   assert.match(neutrality, /tokens\.css.*tokens\.json.*tailwind\.css.*kit-contract\.css/s, "the neutrality test is not narrowed to the four outputs");
 });
 
-test("plugin and marketplace manifests parse, follow the documented schema, and carry package.json's version", () => {
+test("the plugin manifest parses, follows the documented schema, and carries package.json's version", () => {
   const plugin = readJson(`${PLUGIN}/.claude-plugin/plugin.json`);
   assert.equal(plugin.name, "medquantis-design-system");
   assert.equal(plugin.version, pkgVersion());
@@ -195,18 +195,8 @@ test("plugin and marketplace manifests parse, follow the documented schema, and 
   assert.ok(existsSync(join(root, PLUGIN, evalDir)), `${PLUGIN}/evals is missing`);
   assert.ok(!existsSync(join(root, SKILL, "evals")), "evals must not sit inside the skill: the model under test could read the rubrics");
 
-  const market = readJson(".claude-plugin/marketplace.json");
-  assert.match(market.name, /^[A-Za-z0-9][A-Za-z0-9._-]*$/);
-  assert.doesNotMatch(market.name, /claude|anthropic/i);
-  assert.ok(market.owner?.name, "marketplace.json needs owner.name");
-  assert.ok(market.description, "marketplace.json needs a description");
-  assert.equal(market.version, pkgVersion());
-  assert.equal(market.plugins.length, 1);
-  const [entry] = market.plugins;
-  assert.equal(entry.name, plugin.name);
-  assert.equal(entry.source, `./${PLUGIN}`);
-  // plugin.json wins over an entry version and the validator warns on both, so the entry has none.
-  assert.equal(entry.version, undefined);
+  // The team's catalogue lives in its own repository; a second one here would share its name.
+  assert.ok(!existsSync(join(root, ".claude-plugin/marketplace.json")), "this repository is no plugin catalogue");
 });
 
 test("the validator fails an off-token colour and passes a clean page", () => {
@@ -492,7 +482,7 @@ test("make skill regenerates the skill and make skill-zip builds an upload zip w
 });
 
 test("skill files hold no em or en dash and no local path", () => {
-  for (const path of [...walk(PLUGIN), ".claude-plugin/marketplace.json"]) {
+  for (const path of walk(PLUGIN)) {
     if (/\.(woff2|svg)$/.test(path) || path.endsWith("kit-contract.css")) continue;
     const text = read(path);
     assert.doesNotMatch(text, /[\u2013\u2014]/, `${path} holds an em or en dash`);

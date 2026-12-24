@@ -176,11 +176,7 @@ test("README explains use from the delivery-comms kit, DESIGN.md, the agent line
   assert.match(readme, /`dist\/DESIGN\.md`/);
   assert.match(section, /CLAUDE\.md/);
   assert.match(section, /AGENTS\.md/);
-  const json = section.match(/```json\n([\s\S]*?)\n```/);
-  assert.ok(json, "the kit section has no .claude/settings.json snippet");
-  const settings = JSON.parse(json[1]);
-  assert.deepEqual(settings.extraKnownMarketplaces?.medquantis?.source, { source: "github", repo: "MedQuantis/design-system" });
-  assert.equal(settings.enabledPlugins?.["medquantis-design-system@medquantis"], true);
+  assert.match(section, /`\.claude\/settings\.json`/, "the kit section does not say how a repository gets the plugin");
   assert.doesNotMatch(section, /[–—]/, "the kit section carries an em or en dash");
   // Plan-0003 increment 05: the kit version the dark module needs, and the classification cell.
   assert.match(section, /delivery-comms 2\.1\.0/, "the kit section does not name the kit version the dark module needs");
